@@ -1,0 +1,114 @@
+.how { background: transparent; }
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 60px;
+  counter-reset: steps;
+}
+
+.step-card {
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: default;
+}
+.step-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--step-color, var(--accent-blue));
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 20px color-mix(in srgb, var(--step-color, #3b82f6) 20%, transparent);
+}
+
+.step-number {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.04);
+  position: absolute;
+  top: 10px; right: 16px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.step-icon {
+  font-size: 2.2rem;
+  margin-bottom: 14px;
+  display: block;
+}
+.step-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--step-color, var(--text-primary));
+}
+.step-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.step-line {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--step-color, var(--accent-blue));
+  opacity: 0.4;
+  transition: var(--transition);
+}
+.step-card:hover .step-line { opacity: 1; }
+
+/* Feature chips */
+.features-section { margin-bottom: 48px; }
+.features-heading {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.feature-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  transition: var(--transition);
+}
+.feature-chip:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-3px);
+}
+.chip-icon { font-size: 1.6rem; flex-shrink: 0; }
+.chip-label { font-size: 0.92rem; font-weight: 700; margin-bottom: 4px; }
+.chip-desc  { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; }
+
+/* Model banner */
+.model-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 28px 40px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.banner-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.banner-icon { font-size: 1.8rem; margin-bottom: 4px; }
+.banner-item strong { font-size: 1.4rem; font-weight: 800; color: var(--accent-gold); }
+.banner-item span   { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+.banner-divider {
+  width: 1px;
+  height: 50px;
+  background: var(--border);
+}
+
+@media (max-width: 1024px) { .steps-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 768px)  { .steps-grid { grid-template-columns: 1fr; } .features-grid { grid-template-columns: 1fr; } .banner-divider { display: none; } }
